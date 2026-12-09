@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225245-951A-MaierConjecture53BosonOrderingStirlingClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,k$ be nonnegative integers with $k\\le n$, and let $r$ be any integer. The scaled Hsu–Shiue generalized Stirling numbers $\\widehat S_{n,k}(-1,2;r)=2^k k!\\,S_{n,k}(-1,2;r)$ are given by the finite sum in Maier’s Theorem 4.1.\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{x=0}^{k}(-1)^{k-x}\\binom{k}{x}\\prod_{i=0}^{n-1}(2x+r+i)\n$$\n\nIs the following closed form valid for every such $n,k,r$?\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{j=\\lfloor(2-r)/2\\rfloor}^{\\lfloor(n+2-r)/2\\rfloor}\n  \\binom{n-j}{n-k}\\,n!\\,\\binom{n+1}{2j+r-1}\n$$",
+          "title": "Maier’s Conjecture 5.3 on the Closed Form for Generalized Stirling Numbers in Boson Operator Ordering",
+          "value": "The identity gives a binomial-coefficient formula for the scaled Hsu–Shiue numbers at $(\\alpha,\\beta)=(-1,2)$ for every integer shift $r$. These numbers occur in the paper’s boson operator ordering framework."
+        },
+        "zh": {
+          "statement": "设 $n,k$ 为非负整数，满足 $k\\le n$，且 $r$ 为任意整数。按 Maier 定理 4.1 的有限和公式，缩放后的 Hsu–Shiue 广义斯特林数 $\\widehat S_{n,k}(-1,2;r)=2^k k!\\,S_{n,k}(-1,2;r)$ 为\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{x=0}^{k}(-1)^{k-x}\\binom{k}{x}\\prod_{i=0}^{n-1}(2x+r+i)\n$$\n\n下列闭式对所有这样的 $n,k,r$ 是否成立？\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{j=\\lfloor(2-r)/2\\rfloor}^{\\lfloor(n+2-r)/2\\rfloor}\n  \\binom{n-j}{n-k}\\,n!\\,\\binom{n+1}{2j+r-1}\n$$",
+          "title": "玻色算符排序中广义斯特林数闭式的 Maier 猜想 5.3",
+          "value": "该恒等式用二项式系数表示参数 $(\\alpha,\\beta)=(-1,2)$、整数偏移量 $r$ 任取时缩放后的 Hsu–Shiue 数。这族数出现在论文的玻色算符排序框架中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert S. Maier"
+        ],
+        "locator": "arXiv:2308.10332v4. §5, Conjecture 5.3 and the following paragraph (p. 18). The normalization is in §4, (16a) (p. 9), and the finite sum is in Theorem 4.1, (22a) (pp. 10–11).",
+        "path": "README.md",
+        "prior_credit": "Maier defines the scaled coefficients in §4, gives their finite-difference sum in Theorem 4.1, and proposes the distinct closed form in Conjecture 5.3.",
+        "revision": "5e0635ef949c6530bb8d762466a2eaeb17dd5777",
+        "sha256": "24f8a7acccb5e931e79a303281f67adfb9dc7177a32ed6208904fb3f3b005619"
+      },
+      "state": "preparing",
+      "target_digest": "73f0b93827cbbe5834aa255313b42a7d71de946b401fbf03886db32f2f0bdc3e"
+    }
+  }
 }
