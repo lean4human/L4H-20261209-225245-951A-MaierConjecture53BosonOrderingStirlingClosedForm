@@ -24,6 +24,30 @@
           "value": "该恒等式用二项式系数表示参数 $(\\alpha,\\beta)=(-1,2)$、整数偏移量 $r$ 任取时缩放后的 Hsu–Shiue 数。这族数出现在论文的玻色算符排序框架中。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the index k is zero and the factorial product is empty. At k = n the lower argument of the first binomial is zero, including for negative n−j. The formula includes both integer endpoints, for either parity of r.",
+        "correspondence": {
+          "conclusion": "The scaled coefficient defined by the finite difference equals the sum of the products of the two binomial coefficients and n! over the specified endpoints, for every admissible triple.",
+          "correspondence": "Lean uses range (k + 1) and ascPochhammer for the finite difference, Int division by positive 2 and Finset.Icc for the floor interval, Ring.choose for the first binomial, and Nat.choose for the second. The latter lower argument is preserved by toNat on the entire interval.",
+          "definitions": "At α = −1 and β = 2, equation (22a) computes the scaled coefficient 2^k k! S_{n,k} by evaluating a rising factorial at 2x+r. The claimed expression uses the generalized binomial with integer upper argument n−j, and the ordinary binomial with upper argument n+1.",
+          "hypotheses": "Take n and k in the natural numbers with k ≤ n, and r in the integers. The summation variable j ranges over every integer between the two floor bounds, inclusive. The generalized binomial formula uses a natural lower argument.",
+          "reviewer": "site-review-g0mQ83hEu3bAGLoxliDcAkRfRkJdD0x2R2PC0hVWR9w",
+          "scope": "The target is Maier’s single universally quantified equality in Conjecture 5.3 of the cited preprint. The Stirling and Eulerian combinatorial interpretation directions and the Hermite questions have their own source coordinates. The fixed TrureTuring theorem supplies a subsequent proof.",
+          "source_statement": "Section 5, page 18 of arXiv:2308.10332v4 states Conjecture 5.3 for all integer shifts and gives the integer-indexed closed sum. Section 4 supplies the index range, coefficient normalization, and finite-difference formula."
+        },
+        "dependencies": "The source uses equation (16a) on the binomial basis and equation (22a) of Theorem 4.1. Lean uses Mathlib's rising factorial polynomial, finite sums and binomial operations. The fixed upstream theorem is a separate proof dependency.",
+        "domains": "The degree n and coefficient index k are naturals with k ≤ n. The shift r and summation index j are integers. Both sides take values in the integers, with factorials and ordinary binomials cast from naturals.",
+        "evidence": {
+          "audit_sha256": "a749582385bddaad2e041d1357cf7cb0f6c0032ab63395acae65b47e4a7a8790",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59116e4face694d51c25c5cf9f9edc627df9fc71e07f96a9b64813d665985125"
+        },
+        "nonvacuity": "The triple n = k = 0, r = 0 satisfies the index guard. The right interval is the singleton j = 1, with n−j = −1 and second lower argument 1. Both expressions are defined and the coefficient at the apex is 1.",
+        "preparer": "site-publication-5e0635ef949c6530bb8d762466a2eaeb17dd5777",
+        "reviewer": "site-review-g0mQ83hEu3bAGLoxliDcAkRfRkJdD0x2R2PC0hVWR9w",
+        "source_sha256": "24f8a7acccb5e931e79a303281f67adfb9dc7177a32ed6208904fb3f3b005619",
+        "target_digest": "73f0b93827cbbe5834aa255313b42a7d71de946b401fbf03886db32f2f0bdc3e"
+      },
       "source": {
         "authors": [
           "Robert S. Maier"
@@ -34,7 +58,7 @@
         "revision": "5e0635ef949c6530bb8d762466a2eaeb17dd5777",
         "sha256": "24f8a7acccb5e931e79a303281f67adfb9dc7177a32ed6208904fb3f3b005619"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73f0b93827cbbe5834aa255313b42a7d71de946b401fbf03886db32f2f0bdc3e"
     }
   }
