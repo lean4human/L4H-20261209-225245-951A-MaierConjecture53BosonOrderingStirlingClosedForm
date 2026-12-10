@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k$ be nonnegative integers with $k\\le n$, and let $r$ be any integer.",
+      "id": "index-domain",
+      "lean_fragment": "∀ n k : ℕ, k ≤ n → ∀ r : ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,k$ be nonnegative integers with $k\\le n$, and let $r$ be any integer. The scaled Hsu–Shiue generalized Stirling numbers $\\widehat S_{n,k}(-1,2;r)=2^k k!\\,S_{n,k}(-1,2;r)$ are given by the finite sum in Maier’s Theorem 4.1.\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{x=0}^{k}(-1)^{k-x}\\binom{k}{x}\\prod_{i=0}^{n-1}(2x+r+i)\n$$",
+      "id": "scaled-coefficient",
+      "lean_fragment": "noncomputable def MaierBosonOrdering.stirlingHat (n k : ℕ) (r : ℤ) : ℤ :=\n  ∑ x ∈ range (k + 1), (-1) ^ (k - x) * (k.choose x : ℤ) *\n    (ascPochhammer ℤ n).eval (2 * (x : ℤ) + r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{j=\\lfloor(2-r)/2\\rfloor}^{\\lfloor(n+2-r)/2\\rfloor}\n  \\binom{n-j}{n-k}\\,n!\\,\\binom{n+1}{2j+r-1}\n$$",
+      "id": "closed-sum",
+      "lean_fragment": "def MaierBosonOrdering.conjectureSum (n k : ℕ) (r : ℤ) : ℤ :=\n  ∑ j ∈ Icc ((2 - r) / 2) (((n : ℤ) + 2 - r) / 2),\n    Ring.choose ((n : ℤ) - j) (n - k) * (n.factorial : ℤ) *\n      ((n + 1).choose (2 * j + r - 1).toNat : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty product for $n=0$ is $1$. The sum on the right runs over integers $j$ and includes both bounds. For an integer $a$ and a nonnegative integer $m$, use $\\binom{a}{m}=\\frac{1}{m!}\\prod_{i=0}^{m-1}(a-i)$. This convention applies in particular when $n-j<0$.",
+      "id": "generalized-binomial",
+      "lean_fragment": "    Ring.choose ((n : ℤ) - j) (n - k) * (n.factorial : ℤ) *\n      ((n + 1).choose (2 * j + r - 1).toNat : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following closed form valid for every such $n,k,r$?\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{j=\\lfloor(2-r)/2\\rfloor}^{\\lfloor(n+2-r)/2\\rfloor}\n  \\binom{n-j}{n-k}\\,n!\\,\\binom{n+1}{2j+r-1}\n$$",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, k ≤ n → ∀ r : ℤ,\n    MaierBosonOrdering.stirlingHat n k r = MaierBosonOrdering.conjectureSum n k r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e0635ef949c6530bb8d762466a2eaeb17dd5777",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the coefficient through Theorem 4.1 and fixes the closed integer summation interval, including its floor bounds and the generalized binomial coefficient. It registers the full equality in Conjecture 5.3.",
+      "credit": "Hsu and Shiue introduced the underlying generalized Stirling numbers. Robert S. Maier stated Conjecture 5.3 in the cited arXiv version and gave the finite-difference formula in Theorem 4.1. The later Lean proof is credited to the TrureTuring project at the fixed revision cited in the source reference.",
+      "motivation": "Maier uses Hsu–Shiue generalized Stirling numbers as coefficients in boson operator ordering. Conjecture 5.3 asks for an explicit binomial sum for the scaled family at parameters −1 and 2, for every integer shift.",
+      "statement": "Let $n,k$ be nonnegative integers with $k\\le n$, and let $r$ be any integer. The scaled Hsu–Shiue generalized Stirling numbers $\\widehat S_{n,k}(-1,2;r)=2^k k!\\,S_{n,k}(-1,2;r)$ are given by the finite sum in Maier’s Theorem 4.1.\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{x=0}^{k}(-1)^{k-x}\\binom{k}{x}\\prod_{i=0}^{n-1}(2x+r+i)\n$$\n\nIs the following closed form valid for every such $n,k,r$?\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{j=\\lfloor(2-r)/2\\rfloor}^{\\lfloor(n+2-r)/2\\rfloor}\n  \\binom{n-j}{n-k}\\,n!\\,\\binom{n+1}{2j+r-1}\n$$",
+      "title": "Maier’s Conjecture 5.3 on the Closed Form for Generalized Stirling Numbers in Boson Operator Ordering"
+    },
+    "zh": {
+      "contribution": "形式化采用定理 4.1 的有限差分公式定义系数，保留猜想的整数闭区间、上下界的下取整及带整数上标的广义二项式系数，完整登记原猜想的等式。",
+      "credit": "Hsu 和 Shiue 定义了所用的广义斯特林数。Robert S. Maier 在所引 arXiv 版本中提出猜想 5.3，并在定理 4.1 给出有限差分公式。后续 Lean 证明归于出处所列固定提交中的 TrureTuring 项目。",
+      "motivation": "Maier 用 Hsu–Shiue 广义斯特林数表示玻色算符排序的展开系数。猜想 5.3 要为参数为负一和二、偏移量取遍整数的一族缩放系数给出明确的二项式和。",
+      "statement": "设 $n,k$ 为非负整数，满足 $k\\le n$，且 $r$ 为任意整数。按 Maier 定理 4.1 的有限和公式，缩放后的 Hsu–Shiue 广义斯特林数 $\\widehat S_{n,k}(-1,2;r)=2^k k!\\,S_{n,k}(-1,2;r)$ 为\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{x=0}^{k}(-1)^{k-x}\\binom{k}{x}\\prod_{i=0}^{n-1}(2x+r+i)\n$$\n\n下列闭式对所有这样的 $n,k,r$ 是否成立？\n\n$$\n\\widehat S_{n,k}(-1,2;r)\n= \\sum_{j=\\lfloor(2-r)/2\\rfloor}^{\\lfloor(n+2-r)/2\\rfloor}\n  \\binom{n-j}{n-k}\\,n!\\,\\binom{n+1}{2j+r-1}\n$$",
+      "title": "玻色算符排序中广义斯特林数闭式的 Maier 猜想 5.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225245-951A-MaierConjecture53BosonOrderingStirlingClosedForm",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the index k is zero and the factorial product is empty. At k = n the lower argument of the first binomial is zero, including for negative n−j. The formula includes both integer endpoints, for either parity of r.",
+    "correspondence": {
+      "conclusion": "The scaled coefficient defined by the finite difference equals the sum of the products of the two binomial coefficients and n! over the specified endpoints, for every admissible triple.",
+      "correspondence": "Lean uses range (k + 1) and ascPochhammer for the finite difference, Int division by positive 2 and Finset.Icc for the floor interval, Ring.choose for the first binomial, and Nat.choose for the second. The latter lower argument is preserved by toNat on the entire interval.",
+      "definitions": "At α = −1 and β = 2, equation (22a) computes the scaled coefficient 2^k k! S_{n,k} by evaluating a rising factorial at 2x+r. The claimed expression uses the generalized binomial with integer upper argument n−j, and the ordinary binomial with upper argument n+1.",
+      "hypotheses": "Take n and k in the natural numbers with k ≤ n, and r in the integers. The summation variable j ranges over every integer between the two floor bounds, inclusive. The generalized binomial formula uses a natural lower argument.",
+      "reviewer": "site-review-g0mQ83hEu3bAGLoxliDcAkRfRkJdD0x2R2PC0hVWR9w",
+      "scope": "The target is Maier’s single universally quantified equality in Conjecture 5.3 of the cited preprint. The Stirling and Eulerian combinatorial interpretation directions and the Hermite questions have their own source coordinates. The fixed TrureTuring theorem supplies a subsequent proof.",
+      "source_statement": "Section 5, page 18 of arXiv:2308.10332v4 states Conjecture 5.3 for all integer shifts and gives the integer-indexed closed sum. Section 4 supplies the index range, coefficient normalization, and finite-difference formula."
+    },
+    "dependencies": "The source uses equation (16a) on the binomial basis and equation (22a) of Theorem 4.1. Lean uses Mathlib's rising factorial polynomial, finite sums and binomial operations. The fixed upstream theorem is a separate proof dependency.",
+    "domains": "The degree n and coefficient index k are naturals with k ≤ n. The shift r and summation index j are integers. Both sides take values in the integers, with factorials and ordinary binomials cast from naturals.",
+    "nonvacuity": "The triple n = k = 0, r = 0 satisfies the index guard. The right interval is the singleton j = 1, with n−j = −1 and second lower argument 1. Both expressions are defined and the coefficient at the apex is 1.",
+    "preparer": "site-publication-5e0635ef949c6530bb8d762466a2eaeb17dd5777",
+    "reviewer": "site-review-g0mQ83hEu3bAGLoxliDcAkRfRkJdD0x2R2PC0hVWR9w",
+    "source_sha256": "24f8a7acccb5e931e79a303281f67adfb9dc7177a32ed6208904fb3f3b005619",
+    "target_digest": "73f0b93827cbbe5834aa255313b42a7d71de946b401fbf03886db32f2f0bdc3e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert S. Maier"
+    ],
+    "locator": "arXiv:2308.10332v4. §5, Conjecture 5.3 and the following paragraph (p. 18). The normalization is in §4, (16a) (p. 9), and the finite sum is in Theorem 4.1, (22a) (pp. 10–11).",
+    "path": "README.md",
+    "prior_credit": "Maier defines the scaled coefficients in §4, gives their finite-difference sum in Theorem 4.1, and proposes the distinct closed form in Conjecture 5.3.",
+    "revision": "5e0635ef949c6530bb8d762466a2eaeb17dd5777",
+    "sha256": "24f8a7acccb5e931e79a303281f67adfb9dc7177a32ed6208904fb3f3b005619"
+  },
+  "source_digest": "24f8a7acccb5e931e79a303281f67adfb9dc7177a32ed6208904fb3f3b005619",
+  "sources": {
+    "README.md": {
+      "sha256": "24f8a7acccb5e931e79a303281f67adfb9dc7177a32ed6208904fb3f3b005619"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Finset\nopen scoped BigOperators\n\n/-- The scaled Hsu–Shiue numbers at parameters (-1, 2; r), by Maier's (22a). -/\nnoncomputable def MaierBosonOrdering.stirlingHat (n k : ℕ) (r : ℤ) : ℤ :=\n  ∑ x ∈ range (k + 1), (-1) ^ (k - x) * (k.choose x : ℤ) *\n    (ascPochhammer ℤ n).eval (2 * (x : ℤ) + r)\n\n/-- The integer-interval sum in Maier's Conjecture 5.3. -/\ndef MaierBosonOrdering.conjectureSum (n k : ℕ) (r : ℤ) : ℤ :=\n  ∑ j ∈ Icc ((2 - r) / 2) (((n : ℤ) + 2 - r) / 2),\n    Ring.choose ((n : ℤ) - j) (n - k) * (n.factorial : ℤ) *\n      ((n + 1).choose (2 * j + r - 1).toNat : ℤ)\n\n/-- Maier, arXiv:2308.10332v4, Conjecture 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, k ≤ n → ∀ r : ℤ,\n    MaierBosonOrdering.stirlingHat n k r = MaierBosonOrdering.conjectureSum n k r\n",
+    "state": "preparing",
+    "target_digest": "73f0b93827cbbe5834aa255313b42a7d71de946b401fbf03886db32f2f0bdc3e"
+  },
+  "target_id": "proposition"
+}

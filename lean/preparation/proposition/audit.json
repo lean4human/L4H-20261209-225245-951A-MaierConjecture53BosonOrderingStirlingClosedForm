@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural domain includes the apex n = k = 0, the left edge k = 0, and the diagonal k = n, for every signed shift.",
+      "clause": "index-domain",
+      "conclusion": "For each allowed pair of indices and each signed shift, the target compares the two values for the same triple.",
+      "definitions": "Natural indices give the degree and coefficient index of the triangular array in §4. The signed shift uses Lean's integer type.",
+      "dependencies": "The range of the degree and coefficient index comes from §4, page 8. The explicit integer quantifier comes from Conjecture 5.3 on page 18.",
+      "hypotheses": "The outer implication adds precisely k ≤ n, and membership in the natural numbers supplies the nonnegative lower limits.",
+      "nonvacuity": "For example n = 1 and k = 1 satisfy the guard, and the shift r = −1 demonstrates that negative shifts are admitted.",
+      "quantifiers": "Lean quantifies universally over the natural indices n and k, followed by the integer r under the single guard k ≤ n.",
+      "scope_and_credit": "The general family is the Hsu–Shiue family. Maier specializes it and makes the integer-shift assertion in Conjecture 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When x = k the sign exponent is zero. When n = 0 the ascending factorial polynomial evaluates to the empty product 1.",
+      "clause": "scaled-coefficient",
+      "conclusion": "The value named stirlingHat equals the finite-difference expression from Theorem 4.1 specialized to these parameters.",
+      "definitions": "The paper's normalization multiplies S by 2^k k!. Formula (22a) yields the scaled value directly, with the sign from the kth finite difference and the rising factorial at 2x+r.",
+      "dependencies": "Equation (16a) and the nearby normalization identify the scaled coefficient. Equation (22a) computes it, and Mathlib supplies ascPochhammer and Nat.choose.",
+      "hypotheses": "The fixed parameters are α = −1 and β = 2. The nonnegative indices make the finite differences and factorial lengths well defined.",
+      "nonvacuity": "For n = k = 0 the finite sum contains exactly the x = 0 term, which has sign, binomial and factorial factors all equal to one.",
+      "quantifiers": "For each allowed n, k and r, the finite sum includes each natural x from zero to k exactly once.",
+      "scope_and_credit": "Maier's Theorem 4.1 supplies the input formula for the scaled Hsu–Shiue coefficient. Maier proposes the second formula in Conjecture 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the two floor bounds coincide. Both parity cases of the shift have the same endpoint conventions, including for negative numerators.",
+      "clause": "closed-sum",
+      "conclusion": "The upper endpoint implies 2j+r−1 ≤ n+1. Together with the lower endpoint this preserves the second lower argument when Lean converts it to a natural.",
+      "definitions": "Dividing each integer numerator by the positive integer 2 gives the displayed floors. The summand is the generalized binomial times n! and the ordinary binomial indexed by 2j+r−1.",
+      "dependencies": "Conjecture 5.3 gives the two floor bounds and all three summand factors. Lean models them with Int division, Finset.Icc and the two binomial operations.",
+      "hypotheses": "The guard k ≤ n makes the first lower argument n−k correct. For even r the second lower argument at the lower endpoint is one, and for odd r it is zero.",
+      "nonvacuity": "The upper floor numerator exceeds the lower numerator by n, which is nonnegative. The interval therefore has at least one integer.",
+      "quantifiers": "For the fixed triple n, k, r the bound variable j runs through the integers in Finset.Icc, which includes both endpoints.",
+      "scope_and_credit": "The entire closed sum is attributed to Maier's Conjecture 5.3. The neighboring Eulerian extraction discussion cites a distinct transform.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the falling product is one even for a negative upper argument. At nonnegative a and m > a it contains a zero factor.",
+      "clause": "generalized-binomial",
+      "conclusion": "Ring.choose implements the first binomial coefficient with its signed upper argument. The second coefficient uses its nonnegative upper and lower arguments in Nat.choose.",
+      "definitions": "For integer a and nonnegative m the falling product divided by m! defines the generalized binomial. At a = −s for positive s it is (−1)^m times the ordinary binomial with upper argument s+m−1.",
+      "dependencies": "The paragraph following Conjecture 5.3 explicitly allows a negative first upper argument. Mathlib's Ring.choose over the integers supplies the generalized values.",
+      "hypotheses": "The index guard supplies the nonnegative m = n−k. The magnitude and sign of a = n−j vary with the summation bounds and shift.",
+      "nonvacuity": "At n = 1, k = 1 and r = −1 the permitted j = 2 gives upper argument −1 and lower argument zero, whose generalized binomial is one.",
+      "quantifiers": "The first upper argument n−j may be any integer arising from the sum, with the nonnegative lower argument n−k.",
+      "scope_and_credit": "The manuscript makes Maier's negative-upper-argument convention explicit using the standard falling-product formula. This applies throughout the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality covers n = 0, k = 0, k = n, and all shift signs. The bracketed floor bounds apply at and between their endpoints.",
+      "clause": "universal-equality",
+      "conclusion": "The goal is the positive equality of the two integer expressions, so the fixed theorem of type claim supplies wishpool_solution.",
+      "definitions": "The left value is Maier's scaled Hsu–Shiue coefficient from (22a). The right value is the closed sum specified in Conjecture 5.3.",
+      "dependencies": "The source statement uses §4 for the coefficient and §5 for the conjectured sum. The Lean goal depends on stirlingHat and conjectureSum.",
+      "hypotheses": "The target uses k ≤ n with natural n and k and integer r. The sum and both binomial conventions are specified by the definitions.",
+      "nonvacuity": "The apex n = k = 0 admits every integer shift. The finite difference and the closed interval sum then each contain a single term.",
+      "quantifiers": "The two defined values are required to agree for all n and k in the stated triangular range and all integer shifts r.",
+      "scope_and_credit": "Robert S. Maier authored the cited conjecture. The later TrureTuring result refers to the same equality with the same hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59116e4face694d51c25c5cf9f9edc627df9fc71e07f96a9b64813d665985125",
+  "repository": "lean4human/L4H-20261209-225245-951A-MaierConjecture53BosonOrderingStirlingClosedForm",
+  "reviewer_operation": "site-review-g0mQ83hEu3bAGLoxliDcAkRfRkJdD0x2R2PC0hVWR9w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the entire question of Conjecture 5.3, with the triangular index domain from §4 and the integer shift from §5. Its normalized left side is computed by equation (22a). Its right side preserves both floor endpoints, the factorial, and both binomial factors, including the potentially negative upper argument highlighted immediately after the conjecture. The five anchored clauses cover the domain, the input coefficient, the closed sum, the generalized binomial convention, and the universal equality. The associated Hermite and combinatorial interpretation directions have separate coordinates in the paper.",
+  "source_digest": "24f8a7acccb5e931e79a303281f67adfb9dc7177a32ed6208904fb3f3b005619",
+  "target_id": "proposition"
+}
